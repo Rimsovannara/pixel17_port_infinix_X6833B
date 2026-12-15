@@ -323,6 +323,16 @@ def patch_kernel510_init_shims(
         orig = txt
         txt = re.sub(r"^\s*reboot_on_failure\b.*$", "    # [X6833B-5.10] disabled reboot_on_failure", txt, flags=re.M)
         if "bpf" in rc.name.lower():
+            # Android 17 QPR1/QPR2 (26Q3/26Q4, API >= 37.1) netbpfload rejects Linux 5.10 ("Android 26Q3 requires kernel 5.15.").
+            # BpfUtils.h parses line 1 of /system/etc/init/netbpfload.rc (`# Y Q A B C`); clamping to 26Q2 (37.0)
+            # lets official netbpfload load all Linux 5.10-compatible eBPF programs cleanly so netd starts.
+            txt = re.sub(
+                r"^#\s*202[6-9]\s+\d+\s+3[7-9]\s+[1-9]\s+\d+.*$",
+                "# 2026 2 37 0 0 # 26q2 sdk/api level 37.0 - [X6833B-5.10] Linux 5.10 BPF compat",
+                txt,
+                count=1,
+                flags=re.M,
+            )
             txt = re.sub(r"^\s*critical\b.*$", "    # [X6833B-5.10] disabled critical", txt, flags=re.M)
             txt = re.sub(
                 r"^(\s*)exec_start\s+bpfloader\s*$",
