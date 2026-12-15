@@ -287,12 +287,14 @@ def patch_props(
             "ro.vendor.transsion.backlight_hal.optimization",
         }:
             prod_updates[k] = v
+    prod_updates["ro.adb.secure"] = "0"
     set_props(prod_prop, prod_updates)
 
     if sext_prop.exists():
         set_props(sext_prop, {
             "ro.product.system_ext.device": "Infinix-X6833B",
             "ro.product.system_ext.model": "Infinix NOTE 30",
+            "ro.adb.secure": "0",
         })
 
     stats["is_64bit_only"] = is_64bit_only
