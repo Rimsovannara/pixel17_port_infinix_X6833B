@@ -472,18 +472,21 @@ def patch_surfaceflinger_for_hwc23(work_dir: Path, stats: dict) -> None:
     candidates = [
         work_dir / "system" / "system" / "lib64" / "libsurfaceflinger.so",
         work_dir / "system_ext" / "lib64" / "libsurfaceflinger.so",
+        work_dir / "system" / "system" / "bin" / "surfaceflinger",
     ]
-    sf_lib = next((p for p in candidates if p.exists()), None)
-    if sf_lib is None:
-        log("WARN: libsurfaceflinger.so not found; skipping HWC 2.3 patch")
-        stats["surfaceflinger_patched"] = None
-        return
-    if patch_surfaceflinger(sf_lib):
-        rel = sf_lib.relative_to(work_dir).as_posix()
-        log(f"Patched {rel} for HWC 2.3 getDisplayConnectionType")
-        stats["surfaceflinger_patched"] = rel
+    patched_any = None
+    for sf_lib in candidates:
+        if not sf_lib.exists():
+            continue
+        if patch_surfaceflinger(sf_lib):
+            rel = sf_lib.relative_to(work_dir).as_posix()
+            log(f"Patched {rel} for HWC 2.3 getDisplayConnectionType")
+            patched_any = rel
+            break
+    if patched_any:
+        stats["surfaceflinger_patched"] = patched_any
     else:
-        log(f"INFO: HidlComposer::getDisplayConnectionType not present in {sf_lib}; skipped")
+        log("INFO: HidlComposer::getDisplayConnectionType not present in surfaceflinger binaries; skipped")
         stats["surfaceflinger_patched"] = "not_needed"
 
 
