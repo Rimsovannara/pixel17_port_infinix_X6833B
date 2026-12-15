@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       donor_url:
-        description: "Official Google Pixel Android 17 OTA ZIP URL (defaults to Pixel 9 tokay CP4A.261205.008.B2)"
+        description: "Official Google Pixel Android 17 OTA ZIP URL (defaults to Pixel 6a bluejay ARMv8.2-A CP4A.261205.008.B2)"
         required: false
-        default: "https://dl.google.com/dl/android/aosp/tokay-ota-cp4a.261205.008.b2-d98f3e0d.zip"
+        default: "https://dl.google.com/dl/android/aosp/bluejay-ota-cp4a.261205.008.b2-c3a195de.zip"
         type: string
       skip_debloat:
         description: "Skip Pixel Tensor/Shannon hardware-conflict cleanup"

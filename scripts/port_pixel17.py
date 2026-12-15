@@ -433,14 +433,12 @@ def patch_selinux_mapping_31(work_dir: Path, repo_dir: Path, stats: dict) -> Non
             mp = se_dir / "mapping"
             mp.mkdir(parents=True, exist_ok=True)
             cil_p = mp / "31.0.cil"
-            if not cil_p.exists():
-                cil_p.write_text("", encoding="utf-8")
-                injected.append(f"{part}/etc/selinux/mapping/31.0.cil")
+            cil_p.write_text("", encoding="utf-8")
+            injected.append(f"{part}/etc/selinux/mapping/31.0.cil(emptied)")
             if part == "system_ext":
                 comp_p = mp / "31.0.compat.cil"
-                if not comp_p.exists():
-                    comp_p.write_text("", encoding="utf-8")
-                    injected.append(f"{part}/etc/selinux/mapping/31.0.compat.cil")
+                comp_p.write_text("", encoding="utf-8")
+                injected.append(f"{part}/etc/selinux/mapping/31.0.compat.cil(emptied)")
 
     log(f"SELinux 31.0 mapping check: injected={injected}")
     stats["selinux_mapping_31_injected"] = injected
@@ -884,7 +882,7 @@ def main() -> None:
     ap.add_argument("--performance-build", action="store_true")
     args = ap.parse_args()
 
-    stats: dict = {"target": "Infinix-X6833B", "donor": "Google Pixel 9 (tokay / CP4A.261205.008.B2)"}
+    stats: dict = {"target": "Infinix-X6833B", "donor": "Google Pixel 6a (bluejay / ARMv8.2-A / CP4A.261205.008.B2)"}
     is_64bit_only = detect_64bit_only(args.work_dir)
     if not args.skip_debloat:
         apply_debloat(args.work_dir, args.repo_dir / "config" / "debloat.txt", stats)

@@ -12,13 +12,20 @@
 # Pixel Tensor / AMOLED / UDFPS / UWB overlays
 product/overlay/*tokay*
 product/overlay/*Tokay*
+product/overlay/*bluejay*
+product/overlay/*Bluejay*
+product/overlay/*oriole*
+product/overlay/*raven*
+product/overlay/*panther*
+product/overlay/*lynx*
+product/overlay/*gs101*
+product/overlay/*gs201*
 product/overlay/*caiman*
 product/overlay/*komodo*
 product/overlay/*shiba*
 product/overlay/*husky*
 product/overlay/*zumapro*
 product/overlay/*zuma*
-product/overlay/*gs201*
 product/overlay/*Udfps*
 product/overlay/*udfps*
 product/overlay/*Uwb*
@@ -26,6 +33,10 @@ product/overlay/*uwb*
 product/overlay/*PixelDisplay*
 system_ext/overlay/*tokay*
 system_ext/overlay/*Tokay*
+system_ext/overlay/*bluejay*
+system_ext/overlay/*Bluejay*
+system_ext/overlay/*gs101*
+system_ext/overlay/*gs201*
 system_ext/overlay/*zumapro*
 system_ext/overlay/*zuma*
 system_ext/overlay/*Udfps*

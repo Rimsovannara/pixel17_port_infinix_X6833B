@@ -3,7 +3,7 @@
 [![Download Latest Release](https://img.shields.io/github/v/release/Rimsovannara/pixel17_port_infinix_X6833B?label=Download%20Pixel%2017&style=for-the-badge&color=4285F4)](https://github.com/Rimsovannara/pixel17_port_infinix_X6833B/releases/latest)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/Rimsovannara/pixel17_port_infinix_X6833B/Build%20Pixel%2017%20Port.yml?style=for-the-badge&label=CI%20Build)](https://github.com/Rimsovannara/pixel17_port_infinix_X6833B/actions)
 
-100% clean **Official Google Pixel 9 (`tokay`) Android 17 (`CP4A.261205.008.B2`)** port for **Infinix Note 30 (`X6833B` / Helio G99 `MT6789`)**, built directly from Google's signed OTA on `dl.google.com` with zero third-party repacks.
+100% clean **Official Google Pixel 6a (`bluejay`, ARMv8.2-A Cortex-A76/A55) Android 17 (`CP4A.261205.008.B2`)** port for **Infinix Note 30 (`X6833B` / Helio G99 `MT6789`)**, built directly from Google's signed OTA on `dl.google.com` with zero third-party repacks.
 
 ---
 
@@ -12,7 +12,7 @@
 | Item | Value |
 | :--- | :--- |
 | **Target** | Infinix Note 30 (`X6833B`, `MT6789`) |
-| **Donor** | Official Google Pixel 9 (`tokay`, `dl.google.com`) |
+| **Donor** | Official Google Pixel 6a (`bluejay`, ARMv8.2-A, `dl.google.com`) |
 | **Android** | Android 17.0 (`CP4A.261205.008.B2`, Dec 2026) |
 | **Base Vendor** | Stock XOS 14 (`VNDK 31`, Linux `5.10.209`) |
 | **Partitions** | `system`, `product`, `system_ext` (EROFS `lz4hc,9`) |
