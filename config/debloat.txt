@@ -1,0 +1,74 @@
+# Official Google Pixel 9 (tokay / Android 17) -> Infinix Note 30 (X6833B) Hardware Conflict Pruning
+# Paths are relative to each extracted partition root (product/, system/system/, system_ext/).
+#
+# PRESERVES 100% of the authentic Pixel Android 17 experience:
+#   - Pixel Launcher, Material 3 Expressive, Wallpaper & Style, Pixel Themes, Now Playing,
+#     Pixel Weather, Recorder, Clock, Calculator, Google Photos, Play Store, full GMS, Gboard,
+#     Live Caption, all Global languages (including Khmer & English)
+#
+# REMOVES ONLY Pixel Tensor / Samsung Exynos Shannon modem / UDFPS / UWB hardware-specific conflicts
+# that do not exist on Infinix Note 30 (X6833B / MediaTek MT6789 Helio G99 / IPS LCD / side FP):
+
+# Pixel Tensor / AMOLED / UDFPS / UWB overlays
+product/overlay/*tokay*
+product/overlay/*Tokay*
+product/overlay/*caiman*
+product/overlay/*komodo*
+product/overlay/*shiba*
+product/overlay/*husky*
+product/overlay/*zumapro*
+product/overlay/*zuma*
+product/overlay/*gs201*
+product/overlay/*Udfps*
+product/overlay/*udfps*
+product/overlay/*Uwb*
+product/overlay/*uwb*
+product/overlay/*PixelDisplay*
+system_ext/overlay/*tokay*
+system_ext/overlay/*Tokay*
+system_ext/overlay/*zumapro*
+system_ext/overlay/*zuma*
+system_ext/overlay/*Udfps*
+system_ext/overlay/*udfps*
+system_ext/overlay/*Uwb*
+system_ext/overlay/*uwb*
+
+# Samsung Exynos Shannon modem & Tensor GRIL services (conflict with MediaTek mtkrild)
+product/priv-app/*Shannon*
+product/app/*Shannon*
+system_ext/priv-app/*Shannon*
+system_ext/app/*Shannon*
+product/priv-app/*ExynosRil*
+system_ext/priv-app/*ExynosRil*
+product/priv-app/*GrilService*
+system_ext/priv-app/*GrilService*
+product/priv-app/*GoogleRil*
+system_ext/priv-app/*GoogleRil*
+system_ext/priv-app/PixelNfwLocationAttribution*
+product/priv-app/PixelNfwLocationAttribution*
+
+# Pixel Tensor AMOLED Display / eUICC / UWB / Hardware diagnostics
+system_ext/priv-app/PixelDisplayService*
+product/priv-app/PixelDisplayService*
+system_ext/priv-app/EuiccSupportPixel*
+product/priv-app/EuiccSupportPixel*
+system_ext/priv-app/HardwareInfo*
+product/priv-app/HardwareInfo*
+system/system/app/*Uwb*
+system_ext/app/*Uwb*
+system_ext/priv-app/*Uwb*
+product/app/*Uwb*
+product/priv-app/*Uwb*
+
+# Pixel-only modem/Tensor init RCs & VINTF manifests
+product/etc/init/*shannon*
+system_ext/etc/init/*shannon*
+system/system/etc/init/*shannon*
+product/etc/init/*exynos*
+system_ext/etc/init/*exynos*
+product/etc/init/*gril*
+system_ext/etc/init/*gril*
+product/etc/vintf/manifest/*shannon*
+system_ext/etc/vintf/manifest/*shannon*
+product/etc/vintf/manifest/*uwb*
+system_ext/etc/vintf/manifest/*uwb*
