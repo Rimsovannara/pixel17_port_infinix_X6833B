@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       donor_url:
-        description: "Official Google Pixel Android 17 OTA ZIP URL (defaults to Pixel 6a bluejay ARMv8.2-A CP4A.261205.008.B2)"
+        description: "Official Google Pixel Android 17 OTA ZIP URL (defaults to Pixel 6a bluejay ARMv8.2-A CP2A.260705.006 — 26Q2 Linux 5.10 eBPF native)"
         required: false
-        default: "https://dl.google.com/dl/android/aosp/bluejay-ota-cp4a.261205.008.b2-c3a195de.zip"
+        default: "https://dl.google.com/dl/android/aosp/bluejay-ota-cp2a.260705.006-4d72e3fe.zip"
         type: string
       skip_debloat:
         description: "Skip Pixel Tensor/Shannon hardware-conflict cleanup"
@@ -332,7 +332,7 @@ jobs:
           cat > "$OUT_DIR/release_notes.md" <<EOF
           ## Official Google Pixel Android 17 Port (${DONOR_CODENAME} / ${DONOR_VERSION}) for Infinix Note 30 (X6833B)
 
-          Built 100% directly from Google's official signed Pixel 9 OTA (\`dl.google.com\`) — zero third-party repacks.
+          Built 100% directly from Google's official signed Pixel 6a (\`bluejay\`, ARMv8.2-A) Android 17 QPR0 OTA (\`dl.google.com\`) — zero third-party repacks.
 
           - **Android Version:** 17.0 (\`${DONOR_VERSION}\`)
           - **Target:** Infinix Note 30 (\`X6833B\` / Helio G99 \`MT6789\` / Stock Android 12 \`VNDK 31\` vendor)
