@@ -1,5 +1,5 @@
 # Early boot hardware, Helio G99 (MT6789) True 120Hz performance, and ADB init config
-# for Official Google Pixel Android 17 Port (tokay) on Infinix Note 30 (X6833B)
+# for Official Google Pixel Android 17 Port (bluejay / ARMv8.2-A) on Infinix Note 30 (X6833B)
 
 on early-init
     write /dev/kmsg "PIXEL17_X6833B: early-init reached"

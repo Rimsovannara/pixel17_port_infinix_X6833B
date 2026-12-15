@@ -323,11 +323,29 @@ def patch_kernel510_init_shims(
         if "bpf" in rc.name.lower():
             txt = re.sub(r"^\s*critical\b.*$", "    # [X6833B-5.10] disabled critical", txt, flags=re.M)
             txt = re.sub(
+                r"^(\s*)exec_start\s+bpfloader\s*$",
+                r"\1# [X6833B-5.10] invoke non-overridden service so tethering APEX cannot trigger reboot,bpfloader-failed\n\1exec_start x6833b_bpfloader",
+                txt,
+                flags=re.M,
+            )
+            txt = re.sub(
                 r"^(\s*)wait_for_prop\s+bpf\.progs_loaded\s+1\s*$",
                 r"\1# [X6833B-5.10] non-blocking fallback on Linux 5.10\n\1setprop bpf.progs_loaded 1",
                 txt,
                 flags=re.M,
             )
+            if "service x6833b_bpfloader " not in txt and "exec_start x6833b_bpfloader" in txt:
+                txt = txt.rstrip() + (
+                    "\n\n# [X6833B-5.10] Run APEX netbpfload under a non-overridden name (no reboot_on_failure)\n"
+                    "service x6833b_bpfloader /apex/com.android.tethering/bin/netbpfload\n"
+                    "    disabled\n"
+                    "    capabilities CHOWN SYS_ADMIN NET_ADMIN\n"
+                    "    group root graphics network_stack net_admin net_bw_acct net_bw_stats net_raw system\n"
+                    "    user root\n"
+                    "    rlimit memlock 1073741824 1073741824\n"
+                    "    oneshot\n"
+                    "    updatable\n"
+                )
         if txt != orig:
             rc.write_text(txt, encoding="utf-8")
             patched_rcs.append(rc.relative_to(work_dir).as_posix())
