@@ -329,21 +329,21 @@ jobs:
             NOTE="Flash \`${ZIP_NAME}\` directly in OrangeFox, PBRP, SHRP, TWRP, or MultiBoot ROM Installer."
           fi
 
-          BODY="## Official Google Pixel Android 17 Port (${DONOR_CODENAME} / ${DONOR_VERSION}) for Infinix Note 30 (X6833B)
+          cat > "$OUT_DIR/release_notes.md" <<EOF
+          ## Official Google Pixel Android 17 Port (${DONOR_CODENAME} / ${DONOR_VERSION}) for Infinix Note 30 (X6833B)
 
-Built 100% directly from Google's official signed Pixel 9 OTA (\`dl.google.com\`) — zero third-party repacks.
+          Built 100% directly from Google's official signed Pixel 9 OTA (\`dl.google.com\`) — zero third-party repacks.
 
-- **Android Version:** 17.0 (\`${DONOR_VERSION}\`)
-- **Target:** Infinix Note 30 (\`X6833B\` / Helio G99 \`MT6789\` / Stock Android 12 \`VNDK 31\` vendor)
-- **Archive Size:** $((SZ / 1048576)) MiB
-- **Flash Note:** ${NOTE}
-"
+          - **Android Version:** 17.0 (\`${DONOR_VERSION}\`)
+          - **Target:** Infinix Note 30 (\`X6833B\` / Helio G99 \`MT6789\` / Stock Android 12 \`VNDK 31\` vendor)
+          - **Archive Size:** $((SZ / 1048576)) MiB
+          - **Flash Note:** ${NOTE}
+          EOF
+          sed -i 's/^          //' "$OUT_DIR/release_notes.md"
           if [ -n "${SF_URL:-}" ]; then
-            BODY="${BODY}
-- **Direct Mirror (SourceForge):** [Download ${ZIP_NAME}](${SF_URL})
-"
+            echo "- **Direct Mirror (SourceForge):** [Download ${ZIP_NAME}](${SF_URL})" >> "$OUT_DIR/release_notes.md"
           fi
 
           gh release create "$TAG" "$ASSETS_DIR"/* \
             --title "Official Google Pixel Android 17 (${DONOR_VERSION}) — X6833B r${GITHUB_RUN_NUMBER}" \
-            --notes "$BODY"
+            --notes-file "$OUT_DIR/release_notes.md"
