@@ -41,3 +41,7 @@
 - **Clean Pruning:** Removes only Pixel Tensor / Samsung Shannon modem / UDFPS / UWB hardware conflicts while keeping Pixel Launcher, Pixel Setup Wizard, Material 3 Expressive, Now Playing, Pixel Weather, Recorder, and full GMS.
 
 </details>
+
+---
+
+*Ported, maintained, and live-verified on real `X6833B` hardware by **RimSovannra**.*
